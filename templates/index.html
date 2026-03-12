@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>One-Step Catch Claw - OpenClaw Deployment</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.0.1/socket.io.js"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">🦅</div>
+            <h1>One-Step Catch Claw</h1>
+            <p class="subtitle">Interactive OpenClaw Deployment Tool</p>
+        </header>
+
+        <!-- System Info Panel -->
+        <div class="system-info card">
+            <h2>System Information</h2>
+            <div class="info-grid">
+                <div class="info-item">
+                    <span class="label">Operating System:</span>
+                    <span class="value" id="os-info">-</span>
+                </div>
+                <div class="info-item">
+                    <span class="label">Python Version:</span>
+                    <span class="value" id="python-version">-</span>
+                </div>
+                <div class="info-item">
+                    <span class="label">Architecture:</span>
+                    <span class="value" id="architecture">-</span>
+                </div>
+                <div class="info-item">
+                    <span class="label">Working Directory:</span>
+                    <span class="value" id="work-dir">-</span>
+                </div>
+                <div class="info-item">
+                    <span class="label">Your IP:</span>
+                    <span class="value" id="visitor-ip">-</span>
+                </div>
+                <div class="info-item">
+                    <a href="/admin" class="btn btn-secondary btn-small" style="text-decoration: none; display: inline-block;">📊 Admin Dashboard</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Configuration Form -->
+        <div class="card config-form">
+            <h2>Deployment Configuration</h2>
+            
+            <div class="form-group">
+                <label for="install-dir">Installation Directory:</label>
+                <input type="text" id="install-dir" placeholder="Default: ~/openclaw" value="~/openclaw">
+                <small>Choose where to install OpenClaw</small>
+            </div>
+
+            <div class="config-section">
+                <h3>Configuration Options (Optional)</h3>
+                
+                <div class="form-group">
+                    <label for="api-key">API Key:</label>
+                    <input type="text" id="api-key" placeholder="Your API key">
+                </div>
+
+                <div class="form-group">
+                    <label for="database-url">Database URL:</label>
+                    <input type="text" id="database-url" placeholder="Database connection string">
+                </div>
+
+                <div class="form-group">
+                    <label for="log-level">Log Level:</label>
+                    <select id="log-level">
+                        <option value="DEBUG">DEBUG</option>
+                        <option value="INFO" selected>INFO</option>
+                        <option value="WARNING">WARNING</option>
+                        <option value="ERROR">ERROR</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="max-workers">Max Workers:</label>
+                    <input type="number" id="max-workers" value="4" min="1" max="16">
+                </div>
+            </div>
+
+            <button id="deploy-btn" class="btn btn-primary">
+                <span class="btn-icon">🚀</span>
+                Start Deployment
+            </button>
+        </div>
+
+        <!-- Progress Section -->
+        <div class="card progress-card" style="display: none;">
+            <h2>Deployment Progress</h2>
+            <div class="progress-container">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress-fill"></div>
+                </div>
+                <div class="progress-text">
+                    <span id="progress-percent">0%</span>
+                    <span id="current-step">Initializing...</span>
+                </div>
+            </div>
+            
+            <div class="status-indicator">
+                <div class="spinner" id="spinner"></div>
+                <span id="status-text">Preparing deployment...</span>
+            </div>
+        </div>
+
+        <!-- Log Console -->
+        <div class="card log-card">
+            <h2>Deployment Logs</h2>
+            <div class="log-controls">
+                <button id="clear-logs" class="btn btn-small">Clear Logs</button>
+                <button id="scroll-logs" class="btn btn-small">Auto-scroll</button>
+            </div>
+            <div class="log-console" id="log-console">
+                <div class="log-entry info">
+                    <span class="log-time">--:--:--</span>
+                    <span class="log-message">Waiting to start deployment...</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Result Section -->
+        <div class="card result-card" style="display: none;">
+            <h2 id="result-title">Deployment Complete!</h2>
+            <div class="result-content" id="result-content"></div>
+            <button id="reset-btn" class="btn btn-secondary">Deploy Another Instance</button>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>One-Step Catch Claw v2.0 - Web-based Interactive Deployment</p>
+            <p>Powered by Flask & WebSocket</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

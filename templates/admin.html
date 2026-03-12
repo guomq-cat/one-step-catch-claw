@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - One-Step Catch Claw</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='admin.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.0.1/socket.io.js"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">📊</div>
+            <h1>Admin Dashboard</h1>
+            <p class="subtitle">Analytics & Statistics</p>
+            <a href="/" class="btn btn-secondary btn-small">← Back to Deployment</a>
+        </header>
+
+        <!-- Statistics Overview -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon">👥</div>
+                <div class="stat-content">
+                    <div class="stat-value" id="total-visitors">-</div>
+                    <div class="stat-label">Total Visitors</div>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">👁️</div>
+                <div class="stat-content">
+                    <div class="stat-value" id="today-visitors">-</div>
+                    <div class="stat-label">Today's Visitors</div>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">📄</div>
+                <div class="stat-content">
+                    <div class="stat-value" id="total-pageviews">-</div>
+                    <div class="stat-label">Total Page Views</div>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">🚀</div>
+                <div class="stat-content">
+                    <div class="stat-value" id="successful-deployments">-</div>
+                    <div class="stat-label">Successful Deployments</div>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">❌</div>
+                <div class="stat-content">
+                    <div class="stat-value" id="failed-deployments">-</div>
+                    <div class="stat-label">Failed Deployments</div>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">✅</div>
+                <div class="stat-content">
+                    <div class="stat-value" id="success-rate">-</div>
+                    <div class="stat-label">Success Rate</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Charts Section -->
+        <div class="charts-section">
+            <div class="card">
+                <h2>Traffic Overview (Last 24 Hours)</h2>
+                <canvas id="hourlyTrafficChart"></canvas>
+            </div>
+
+            <div class="card">
+                <h2>Daily Traffic (Last 7 Days)</h2>
+                <canvas id="dailyTrafficChart"></canvas>
+            </div>
+
+            <div class="card">
+                <h2>Browser Distribution</h2>
+                <canvas id="browserChart"></canvas>
+            </div>
+
+            <div class="card">
+                <h2>Device Types</h2>
+                <canvas id="deviceChart"></canvas>
+            </div>
+        </div>
+
+        <!-- Recent Visitors -->
+        <div class="card">
+            <h2>Recent Visitors</h2>
+            <div class="table-container">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>IP Address</th>
+                            <th>Browser</th>
+                            <th>OS</th>
+                            <th>Device</th>
+                            <th>Visits</th>
+                            <th>Last Visit</th>
+                        </tr>
+                    </thead>
+                    <tbody id="visitors-table">
+                        <tr>
+                            <td colspan="6" class="loading">Loading...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Operation Logs -->
+        <div class="card">
+            <h2>Operation Logs</h2>
+            <div class="log-controls">
+                <button onclick="refreshLogs()" class="btn btn-small">Refresh</button>
+                <button onclick="clearLogs()" class="btn btn-small btn-secondary">Clear</button>
+            </div>
+            <div class="table-container">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Time</th>
+                            <th>IP Address</th>
+                            <th>Operation</th>
+                            <th>Name</th>
+                            <th>Status</th>
+                            <th>Duration</th>
+                        </tr>
+                    </thead>
+                    <tbody id="logs-table">
+                        <tr>
+                            <td colspan="6" class="loading">Loading...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Recent Deployments -->
+        <div class="card">
+            <h2>Deployment History</h2>
+            <div class="table-container">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>IP Address</th>
+                            <th>Install Dir</th>
+                            <th>Status</th>
+                            <th>Progress</th>
+                            <th>Started</th>
+                            <th>Duration</th>
+                        </tr>
+                    </thead>
+                    <tbody id="deployments-table">
+                        <tr>
+                            <td colspan="7" class="loading">Loading...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>One-Step Catch Claw v2.0 - Analytics Dashboard</p>
+            <p>Data updates automatically every 30 seconds</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='admin.js') }}"></script>
+</body>
+</html>
