@@ -1,0 +1,15 @@
+# One-Step Catch Claw - Web Version Dependencies
+# Flask web framework
+Flask==2.3.3
+
+# WebSocket support for real-time updates
+flask-socketio==5.3.6
+
+# WSGI server for production (optional)
+eventlet==0.33.3
+
+# User agent parsing for analytics
+user-agents==2.2.0
+
+# Note: These are the only external dependencies needed
+# The deployment tool itself uses only Python standard library
